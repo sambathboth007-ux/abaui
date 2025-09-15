@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Banking UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .main-container {
+            /* Matched the background gradient more closely to the app */
+            background: linear-gradient(180deg, #162242 0%, #0F172A 50%, #020617 100%);
+            max-width: 420px; /* Typical phone width */
+            height: 890px; /* Typical phone height */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 2px solid #334155;
+            position: relative;
+        }
+        /* Added a subtle background pattern like the original app */
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M-20,0 a40,40 0 0,1 80,0' style='fill:none;stroke:%231e293b;stroke-width:1;opacity:0.2;'/%3E%3Cpath d='M20,100 a40,40 0 0,1 80,0' style='fill:none;stroke:%231e293b;stroke-width:1;opacity:0.2;'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center 10%;
+            opacity: 0.5;
+        }
+        .balance-circle {
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            border-image: linear-gradient(to bottom, #38bdf8, #a78bfa) 1;
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen">
+
+    <!-- Main Mobile Container -->
+    <div class="main-container w-full h-screen sm:h-auto sm:rounded-3xl overflow-hidden relative flex flex-col">
+
+        <!-- Header -->
+        <header class="p-4 flex items-center justify-between text-white z-10">
+            <div class="flex items-center space-x-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+                <h1 class="text-xl font-bold">ABA' គណនី</h1>
+            </div>
+            <!-- Added status bar icons for a more realistic phone look -->
+            <div class="flex items-center space-x-2 text-gray-400 text-xs">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.556L15.889 8.778M8.111 8.778L15.889 16.556" /></svg>
+                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" /></svg>
+                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 rotate-90" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3.5a1 1 0 00.568 1.84L5 7.23v7.54a1 1 0 001 1h8a1 1 0 001-1V7.23l.826.412a1 1 0 00.568-1.84l-7-3.5zM6 14V8.06L10 6l4 2.06V14H6z"/></svg>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow overflow-y-auto text-white px-4 pb-24 z-10">
+            
+            <!-- Balance Section -->
+            <section class="flex justify-between items-start mt-4">
+                <!-- Circular Balance Display -->
+                <div class="flex flex-col items-center space-y-2">
+                    <!-- Reverted to the icon and text from the original screenshot -->
+                    <div class="balance-circle w-32 h-32 rounded-full flex flex-col items-center justify-center p-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-sky-300 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                        </svg>
+                        <span class="text-sm font-medium text-center">គណនីទាំងអស់</span>
+                    </div>
+                </div>
+                
+                <!-- Total Amount -->
+                <div class="text-right">
+                    <p class="text-sm text-gray-400">ទឹកប្រាក់សរុប</p>
+                    <p class="text-2xl font-bold text-green-400">$5.50</p>
+                    <p class="text-lg text-gray-300">៛20.38</p>
+                </div>
+            </section>
+
+            <!-- Transaction Link - Updated to match new screenshot -->
+            <div class="text-center my-6">
+                <a href="#" class="text-white font-semibold text-sm inline-flex items-center space-x-2">
+                    <span>.I បញ្ជីប្រតិបត្តិការ</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </a>
+            </div>
+
+            <!-- Accounts Section -->
+            <section>
+                <div class="flex items-center justify-start mb-3 space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+                    <h2 class="text-lg font-bold">គណនី</h2>
+                </div>
+
+                <!-- Account Card 1 - Restructured for accurate positioning -->
+                <div class="bg-slate-900/80 rounded-xl p-4 mb-3 relative overflow-hidden backdrop-blur-sm">
+                    <div class="absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b from-cyan-400 to-blue-600"></div>
+                    <!-- Top row for title and dots icon -->
+                    <div class="flex justify-between items-center">
+                        <p class="font-bold text-base">Savings</p>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M5 12a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2z" />
+                        </svg>
+                    </div>
+                    <!-- Bottom row for details and balance -->
+                    <div class="flex justify-between items-end mt-2">
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <p class="text-xs text-gray-400">010 394 821 | Savings</p>
+                                <span class="bg-sky-500/50 text-sky-100 text-[10px] font-bold px-1.5 py-0.5 rounded-md">គណនីគោល</span>
+                            </div>
+                            <span class="inline-block bg-slate-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mt-2">VISA</span>
+                        </div>
+                        <p class="font-bold text-lg">137.50 <span class="text-sm font-normal text-gray-300">USD</span></p>
+                    </div>
+                </div>
+
+                <!-- Account Card 2 - Restructured for accurate positioning -->
+                <div class="bg-slate-900/80 rounded-xl p-4 relative overflow-hidden backdrop-blur-sm">
+                     <div class="absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b from-purple-500 to-pink-500"></div>
+                     <!-- Top row for title and dots icon -->
+                    <div class="flex justify-between items-center">
+                        <p class="font-bold text-base">Savings</p>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M5 12a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2z" />
+                        </svg>
+                    </div>
+                     <!-- Bottom row for details and balance -->
+                    <div class="flex justify-between items-end mt-4">
+                        <div>
+                            <p class="text-xs text-gray-400">010 394 824 | Savings</p>
+                        </div>
+                        <p class="font-bold text-lg">520300.38 <span class="text-sm font-normal text-gray-300">KHR</span></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Action Button -->
+        <div class="absolute bottom-6 right-6 z-20">
+            <button class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-5 rounded-full flex items-center space-x-2 shadow-lg shadow-red-900/50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>គណនី</span>
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>
+
